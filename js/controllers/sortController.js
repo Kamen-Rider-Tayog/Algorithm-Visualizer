@@ -2,7 +2,7 @@
 
 import { getVisualizer } from '../visualizer.js';
 import { generateRandomArray } from '../utils/arrayUtils.js';
-import { DEFAULT_ARRAY_SIZE, MIN_ARRAY_SIZE, MAX_ARRAY_SIZE, SPEED_PRESETS, SPEED_LABELS, DEFAULT_SPEED_LEVEL } from '../utils/constants.js';
+import { DEFAULT_ARRAY_SIZE, SPEED_PRESETS, SPEED_LABELS, DEFAULT_SPEED_LEVEL } from '../utils/constants.js';
 import { soundEffects } from '../utils/soundEffects.js';
 import { BubbleSort } from '../algorithms/sorting/bubbleSort.js';
 import { SelectionSort } from '../algorithms/sorting/selectionSort.js';
@@ -10,6 +10,7 @@ import { InsertionSort } from '../algorithms/sorting/insertionSort.js';
 import { MergeSort } from '../algorithms/sorting/mergeSort.js';
 import { QuickSort } from '../algorithms/sorting/quickSort.js';
 import { HeapSort } from '../algorithms/sorting/heapSort.js';
+import { BogoSort } from '../algorithms/sorting/bogoSort.js';
 
 export class SortController {
     constructor() {
@@ -108,6 +109,12 @@ export class SortController {
             return;
         }
 
+        // Check size limit for Bogo Sort - Limit to 5
+        if (algorithmName === 'bogo' && this.currentArray.length > 5) {
+            this.showPopup('Bogo Sort only works with array size 5 or less! Please reduce array size using the slider.', 'error');
+            return;
+        }
+
         this.isSorting = true;
 
         // Create sort instance with step recording
@@ -124,7 +131,6 @@ export class SortController {
             this.visualizer.animateSteps(steps, this.speedMs, () => {
                 this.isSorting = false;
                 this.displayStats(this.currentSort.getStats());
-                // Mark as complete to show all green
                 this.visualizer.markSortedComplete(sortedArray);
             }, sortedArray);
         } else {
@@ -148,8 +154,32 @@ export class SortController {
     }
 
     onAlgorithmChange() {
+        const algorithmName = document.getElementById('algorithmSelect').value;
+        const arraySizeSlider = document.getElementById('arraySizeSlider');
+        const sizeWarning = document.getElementById('sizeWarning');
+
+        if (algorithmName === 'bogo') {
+            if (arraySizeSlider) {
+                const currentSize = parseInt(arraySizeSlider.value);
+                arraySizeSlider.max = '5';
+                if (currentSize > 5) {
+                    arraySizeSlider.value = '5';
+                    document.getElementById('arraySizeValue').textContent = '5';
+                    this.generateNewArray(5);
+                }
+            }
+            if (sizeWarning) {
+                sizeWarning.style.display = 'inline';
+                sizeWarning.textContent = '⚠️ Bogo Sort max size is 5';
+            }
+        } else {
+            if (arraySizeSlider) {
+                arraySizeSlider.max = '50';
+            }
+            if (sizeWarning) sizeWarning.style.display = 'none';
+        }
+
         if (!this.isSorting) {
-            // Reset visualization with current array
             this.visualizer.setArray(this.currentArray);
         }
     }
@@ -161,7 +191,8 @@ export class SortController {
             'insertion': InsertionSort,
             'merge': MergeSort,
             'quick': QuickSort,
-            'heap': HeapSort
+            'heap': HeapSort,
+            'bogo': BogoSort
         };
 
         return classes[algorithmName];
@@ -170,8 +201,14 @@ export class SortController {
     displayStats(stats) {
         console.log('Sorting complete:', stats);
 
-        // Use custom popup instead of alert
-        this.showPopup(`${stats.algorithmName} completed!\nComparisons: ${stats.comparisons}\nSwaps: ${stats.swaps}\nDuration: ${stats.duration.toFixed(2)}ms`, 'success');
+        let message = `${stats.algorithmName} completed!\nComparisons: ${stats.comparisons}\nSwaps: ${stats.swaps}\nDuration: ${stats.duration.toFixed(2)}ms`;
+
+        // Add attempts for Bogo Sort
+        if (stats.attempts) {
+            message += `\nAttempts: ${stats.attempts.toLocaleString()}`;
+        }
+
+        this.showPopup(message, 'success');
     }
 
     showPopup(message, type = 'info') {
