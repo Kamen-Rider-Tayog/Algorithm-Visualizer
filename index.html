@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body data-theme="light">
+<div class="container">
+    <div class="header">
+        <h1>Algorithm Visualizer</h1>
+        <button id="themeToggle" class="theme-btn">Dark Mode</button>
+    </div>
+
+    <canvas id="canvas" width="800" height="400"></canvas>
+
+    <div class="controls">
+        <button id="randomizeBtn">Random Array</button>
+
+        <div class="array-size-control">
+            <label>Array Size:</label>
+            <input type="range" id="arraySizeSlider" min="3" max="50" value="40">
+            <span id="arraySizeValue">40</span>
+        </div>
+
+        <select id="algorithmSelect">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+            <option value="heap">Heap Sort</option>
+        </select>
+
+        <button id="startBtn">Start Sorting</button>
+        <button id="stopBtn">Stop</button>
+    </div>
+
+    <div class="speed-control">
+        <span>Speed:</span>
+        <input type="range" id="speedSlider" min="0" max="4" value="2">
+        <span id="speedLabel">Chill</span>
+    </div>
+
+    <div class="sound-control">
+        <label>
+            <input type="checkbox" id="soundToggle" checked>
+            Enable Sounds
+        </label>
+    </div>
+
+    <div class="search-panel">
+        <h3>Search</h3>
+        <div class="search-controls">
+            <select id="searchSelect">
+                <option value="linear">Linear Search</option>
+                <option value="binary">Binary Search (requires to be sorted)</option>
+            </select>
+            <input type="number" id="searchInput" placeholder="Enter value to find">
+            <button id="searchBtn">Search</button>
+            <button id="sortBeforeSearchBtn">Sort First</button>
+        </div>
+        <div id="searchResult" class="result"></div>
+    </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

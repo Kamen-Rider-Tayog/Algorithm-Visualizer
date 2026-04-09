@@ -1,0 +1,230 @@
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+/* Light Mode (Default) */
+[data-theme="light"] {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: white;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666;
+    --border-color: #e0e0e0;
+    --card-bg: #f8f9fa;
+    --button-bg: #4a90e2;
+    --button-hover: #357abd;
+    --button-danger: #e24a4a;
+    --button-danger-hover: #c0392b;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --text-primary: #eee;
+    --text-secondary: #aaa;
+    --border-color: #2c3e50;
+    --card-bg: #0f3460;
+    --button-bg: #0f3460;
+    --button-hover: #1a4a7a;
+    --button-danger: #c0392b;
+    --button-danger-hover: #e24a4a;
+    --shadow: rgba(0,0,0,0.3);
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg-primary);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.container {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow);
+    padding: 20px;
+    max-width: 1200px;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: left;
+    color: var(--text-primary);
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.theme-btn {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.theme-btn:hover {
+    background: var(--button-bg);
+    color: white;
+}
+
+h3 {
+    color: var(--text-primary);
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+canvas {
+    display: block;
+    margin: 20px 0;
+    background: var(--card-bg);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px var(--shadow);
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.array-size-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    padding: 5px 15px;
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+button, select, input {
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+button {
+    background: var(--button-bg);
+    color: white;
+    border: none;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--button-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#stopBtn {
+    background: var(--button-danger);
+}
+
+#stopBtn:hover {
+    background: var(--button-danger-hover);
+}
+
+.speed-control, .sound-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: var(--card-bg);
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+input[type="range"] {
+    width: 200px;
+    cursor: pointer;
+}
+
+.search-panel {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 150px;
+}
+
+.result {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.result.success {
+    background: #2ecc71;
+    color: white;
+    border-color: #27ae60;
+}
+
+.result.error {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    button, select, input {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+}

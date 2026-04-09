@@ -1,0 +1,30 @@
+Algorithm Visualizer/
+├── assets/
+│   ├── font/
+│   ├── image/
+├── js/
+│   ├── algorithms/
+│   │   ├── searching/
+│   │   │   ├── baseSearch.js
+│   │   │   ├── binarySearch.js
+│   │   │   └── linearSearch.js
+│   │   ├── sorting/
+│   │       ├── baseSort.js
+│   │       ├── bubbleSort.js
+│   │       ├── heapSort.js
+│   │       ├── insertionSort.js
+│   │       ├── mergeSort.js
+│   │       ├── quickSort.js
+│   │       └── selectionSort.js
+│   ├── controllers/
+│   │   ├── searchController.js
+│   │   └── sortController.js
+│   ├── utils/
+│   │   ├── arrayUtils.js
+│   │   ├── constants.js
+│   │   └── stepRecorder.js
+│   ├── main.js
+│   └── visualizer.js
+├── styles/
+├── index.html
+└── package.json
